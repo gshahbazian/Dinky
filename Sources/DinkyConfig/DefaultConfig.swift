@@ -77,6 +77,9 @@ extension Config {
     # window-identifier = '^DocumentSettingsWindow$' # AXIdentifier, not a numeric window ID
     # enabled = false
 
+    [mouse-follows-focus]
+    enabled = false                # lazy centering after focus/workspace commands only
+
     [focus-follows-mouse]
     enabled = false
     delay-ms = 100                  # how long the pointer rests on a window before it takes focus

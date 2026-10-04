@@ -135,6 +135,9 @@ struct SchemaTests {
         exclude-window-identifier = '^Document$'
         enabled = false
 
+        [mouse-follows-focus]
+        enabled = true
+
         [focus-follows-mouse]
         enabled = true
         delay-ms = 50
