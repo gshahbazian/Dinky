@@ -31,6 +31,12 @@ description: Review upstream Dinky releases, trial-rebase this fork, test compat
 Preserve our custom changes from our fork. If they are in direct conflict with
 latest Dinky, ask how to resolve.
 
+This fork has no Sparkle or update/release tooling. Keep it out when rebasing:
+drop upstream changes to Sparkle, `SUFeedURL`/`SUPublicEDKey`, the updater menu
+item, and the deleted release scripts (`appcast.py`, `package-release.sh`,
+`release.sh`, `check-universal.sh`, `dinky.rb.template`, `test_packaging.py`,
+`RELEASING.md`, the `dinky-release` skill). Re-resolve `Package.resolved`.
+
 Only when requested:
 - Config edits: validate; reload only if the installed version supports them.
 - Live test: check out trial; run `IDENTITY=... scripts/install-local.sh` without
