@@ -55,7 +55,7 @@ and drag it to Applications, then put the command line on your `PATH`:
 ln -s /Applications/dinky.app/Contents/MacOS/dinky /usr/local/bin/dinky
 ```
 
-dinky lives in the menu bar and updates itself.
+dinky lives in the menu bar.
 
 ### From source
 
