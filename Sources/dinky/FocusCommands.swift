@@ -44,6 +44,36 @@ extension Dispatcher {
         }
     }
 
+    static func focusBackAndForth() -> Reply {
+        let state = AppState.shared
+        guard let coordinator = state.coordinator else { return .error("tiling is not running") }
+        coordinator.cancelRefocus()
+        coordinator.syncFocus()
+        guard let previous = coordinator.focusHistory.previous,
+              let window = coordinator.model.windows[previous.id], window.identity == previous else {
+            return .error("no previous focused window")
+        }
+        let liveSpace = dinky_window_space_id(window.id)
+        let space = liveSpace == 0 ? coordinator.focusedSpaces[window.id] : liveSpace
+        state.displays.reconcile()
+        guard let space, let display = state.displays.display(containingSpace: space) else {
+            return .error("previous window has no available Space")
+        }
+        let history = coordinator.focusHistory
+        let arrive = {
+            guard coordinator.model.windows[previous.id]?.identity == previous else { return }
+            coordinator.focusHistory = history
+            coordinator.focus(previous.id)
+            coordinator.syncFocus()
+        }
+        if display.currentSpaceID == space && targetSpaceID(on: display) == space {
+            arrive()
+        } else if !switchSpace(toSpaceID: space, on: display, landed: arrive) {
+            return .error("switch to previous window's Space failed")
+        }
+        return .ok("focused previous window \(previous.id)")
+    }
+
     /// Focuses a display's most recently focused window, or the display itself when it has none.
     static func focusMonitor(_ target: MonitorTarget) -> Reply {
         let model = AppState.shared.displays
