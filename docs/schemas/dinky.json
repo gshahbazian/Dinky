@@ -216,6 +216,17 @@
         }
       }
     },
+    "mouse-follows-focus": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Lazy pointer centering after explicit focus and workspace commands."
+        }
+      }
+    },
     "focus-follows-mouse": {
       "type": "object",
       "additionalProperties": false,

@@ -138,6 +138,9 @@ struct SchemaTests {
         width = 1
         active-width = 3
 
+        [mouse-follows-focus]
+        enabled = true
+
         [focus-follows-mouse]
         enabled = true
         delay-ms = 50

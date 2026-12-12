@@ -64,8 +64,10 @@ extension Dispatcher {
             guard coordinator.model.windows[previous.id]?.identity == previous else { return }
             coordinator.focusHistory = history
             coordinator.focus(previous.id)
+            MouseFollowFocus.shared.focusedByCommand(previous.id)
             coordinator.syncFocus()
         }
+        MouseFollowFocus.shared.focusedByCommand(previous.id)
         if display.currentSpaceID == space && targetSpaceID(on: display) == space {
             arrive()
         } else if !switchSpace(toSpaceID: space, on: display, landed: arrive) {
@@ -155,6 +157,7 @@ extension Dispatcher {
             return .error("window \(id) is gone")
         }
         coordinator.focus(id)
+        MouseFollowFocus.shared.focusedByCommand(id)
         return .ok("focused window \(id) \(window.appName ?? "")")
     }
 
@@ -192,6 +195,7 @@ extension Dispatcher {
         }
         if AppState.shared.coordinator?.model.windows[id] != nil { return focus(window: id) }
         focusWindow(pid: next.pid, id: next.id)
+        MouseFollowFocus.shared.focusedByCommand(next.id)
         return .ok("focused window \(next.id) \(next.app)")
     }
 }

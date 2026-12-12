@@ -424,6 +424,13 @@ never match their positive selectors; an unreadable title is treated as empty,
 as in placement rules. App-only selectors work even
 when AX is unavailable.
 
+## `[mouse-follows-focus]`
+
+`enabled = false` by default. When enabled, explicit focus, workspace and move-with-follow
+commands center the pointer only when it is outside the destination window (or display
+for an empty workspace). Clicks, dragging, Cmd-Tab and native tab switching do not move
+it. Space switches and animations finish first.
+
 ## `[focus-follows-mouse]`
 
 <div class="wide-table" markdown="1">
@@ -757,6 +764,9 @@ exclude-apps = []               # bundle IDs whose windows get no border
 # app-id = 'com.example.editor'
 # window-identifier = '^DocumentSettingsWindow$' # AXIdentifier, not a numeric window ID
 # enabled = false
+
+[mouse-follows-focus]
+enabled = false                # lazy centering after focus/workspace commands only
 
 [focus-follows-mouse]
 enabled = false
