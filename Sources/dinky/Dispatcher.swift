@@ -19,6 +19,14 @@ enum Dispatcher {
     /// `window` stands in for the focused window in commands that act on one. Rules supply it directly;
     /// --window-id uses the same path after validating that the window can be targeted.
     static func run(_ command: Command, window: WindowID? = nil, env: [String: String] = [:]) -> Reply {
+        let mouse = MouseFollowFocus.shared
+        let request = window == nil && command.followsMouse ? mouse.begin() : nil
+        let reply = execute(command, window: window, env: env)
+        if let request { mouse.finish(request, succeeded: reply.ok) }
+        return reply
+    }
+
+    private static func execute(_ command: Command, window: WindowID?, env: [String: String]) -> Reply {
         switch command {
         case .targetWindow(let id, let command):
             guard windowList(restrictedTo: [NSNumber(value: id)]).contains(where: { $0.id == id }),

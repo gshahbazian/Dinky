@@ -164,3 +164,18 @@ extension Direction {
         }
     }
 }
+
+
+extension Command {
+    /// Only explicit navigation requests move the pointer; window rules never do.
+    public var followsMouse: Bool {
+        switch self {
+        case .focus, .focusBackAndForth, .focusMonitor, .focusMonitorNumber, .workspace, .workspaceBackAndForth:
+            return true
+        case .moveWindowToWorkspace(_, let follow), .moveWindowToDisplay(_, let follow):
+            return follow
+        default:
+            return false
+        }
+    }
+}
