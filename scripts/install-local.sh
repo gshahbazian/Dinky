@@ -30,6 +30,8 @@ if pgrep -x dinky >/dev/null; then
   fi
 fi
 
+# Replace the bundle as a unit; ditto merges into an existing one, keeping stale files that break its signature.
+rm -rf "$APP"
 ditto build/dinky.app "$APP"
 mkdir -p "$HOME/.local/bin"
 ln -sfn "$APP/Contents/MacOS/dinky" "$HOME/.local/bin/dinky"
