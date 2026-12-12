@@ -51,6 +51,8 @@ enum Dispatcher {
             return moveWindowToWorkspace(target, follow: follow, window: window ?? focusedWindowID())
         case .moveWindowToDisplay(let target, let follow):
             return moveWindowToDisplay(target, follow: follow, window: window ?? focusedWindowID())
+        case .focusBackAndForth:
+            return focusBackAndForth()
         case .focus(let direction, let boundaries, let action):
             return focus(direction, boundaries: boundaries, action: action)
         case .focusMonitor(let target):
